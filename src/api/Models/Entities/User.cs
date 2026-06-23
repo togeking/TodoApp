@@ -1,14 +1,19 @@
+namespace api.Models.Entities;
+
 /// <summary>
 /// T_Userテーブルに対応するentityクラス
 /// </summary>
-public static class User
+public class User
 {
     /// <summary>ユーザID</summary>
-    public static int Id { get; set; }
+    public int UserId { get; set; }
+
     /// <summary>メールアドレス</summary>
-    public static string Email { get; set; } = string.Empty;
+    public string Email { get; set; } = string.Empty;
+
     /// <summary>名</summary>
-    public static string FirstName { get; set; } = string.Empty;
+    public string FirstName { get; set; } = string.Empty;
+
     /// <summary>姓</summary>
-    public static string LastName { get; set; } = string.Empty;
+    public string LastName { get; set; } = string.Empty;
 }
