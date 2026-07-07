@@ -1,10 +1,14 @@
 ﻿using api.Controllers;
 using api.Infrastructure;
 using api.Infrastructure.Interfaces;
+using api.Models.DTOs.Requests;
+using api.Models.DTOs.Validators;
 using api.Repositories;
 using api.Repositories.Interfaces;
 using api.Services;
 using api.Services.Interfaces;
+
+using FluentValidation;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -31,6 +35,8 @@ builder.Services.AddCors(options =>
 builder.Services.AddScoped<IDbConnectionFactory, SqlServerConnectionFactory>();
 builder.Services.AddScoped<IUserRepository, UserRepository>();
 builder.Services.AddScoped<IUserService, UserService>();
+
+builder.Services.AddScoped<IValidator<RegisterUserRequest>, RegisterUserRequestValidator>();
 
 var app = builder.Build();
 
