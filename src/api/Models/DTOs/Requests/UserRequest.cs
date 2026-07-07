@@ -1,16 +1,12 @@
 namespace api.Models.DTOs.Requests;
+
+/// <summary>ユーザー登録リクエスト</summary>
+/// <param name="Email">ユーザーのメールアドレス</param>
+/// <param name="FirstName">ユーザーの名</param>
+/// <param name="LastName">ユーザーの姓</param>
 public class RegisterUserRequest
 {
-    /// <summary>
-    /// ユーザーのメールアドレス
-    /// </summary>
     public string Email { get; set; } = string.Empty;
-    /// <summary>
-    /// ユーザーの名
-    /// </summary>
     public string FirstName { get; set; } = string.Empty;
-    /// <summary>
-    /// ユーザーの姓
-    /// </summary>
     public string LastName { get; set; } = string.Empty;
 }

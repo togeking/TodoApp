@@ -1,6 +1,7 @@
 using api.Models.DTOs.Requests;
 using api.Models.DTOs.Responses;
 using api.Services.Interfaces;
+using api.Filters;
 
 namespace api.Controllers;
 
@@ -12,6 +13,7 @@ public static class UserController
 
         // Swagger API Reference
         group.MapPost("/register", RegisterImpl)
+            .AddEndpointFilter<ValidationFilter<RegisterUserRequest>>()
             .WithName("RegisterUser")
             .WithSummary("ユーザー登録")
             .WithDescription("新しいユーザーを登録します。")
@@ -38,13 +40,6 @@ public static class UserController
     // Endpoint Implementation
     private static IResult RegisterImpl(RegisterUserRequest request, IUserService userService)
     {
-        if (string.IsNullOrWhiteSpace(request.Email) ||
-            string.IsNullOrWhiteSpace(request.FirstName) ||
-            string.IsNullOrWhiteSpace(request.LastName))
-        {
-            return Results.BadRequest("メールアドレス、名、姓は必須です。");
-        }
-
         var user = userService.RegisterUser(request);
         var location = $"/api/user/search?email={Uri.EscapeDataString(user.Email)}";
         return Results.Created(location, user);
